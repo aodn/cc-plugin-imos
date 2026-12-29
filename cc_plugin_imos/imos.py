@@ -1038,7 +1038,7 @@ class IMOS1_3Check(IMOSBaseCheck):
         old_pattern = ".*Any users of IMOS data are required to clearly" \
                       " acknowledge the source of the material in the format:" \
                       ".*" \
-                      "Data was sourced from the Integrated Marine Observing" \
+                      "Data (?:was|were) sourced from the Integrated Marine Observing" \
                       " System \(IMOS\) - IMOS is supported by the Australian" \
                       " Government through the National Collaborative Research" \
                       " Infrastructure Strategy \(NCRIS\) and the Super" \
@@ -1047,7 +1047,7 @@ class IMOS1_3Check(IMOSBaseCheck):
                       " acknowledge the source of the material derived from" \
                       " IMOS in the format:" \
                       ".*" \
-                      "Data was sourced from the Integrated Marine Observing" \
+                      "Data (?:was|were) sourced from the Integrated Marine Observing" \
                       " System \(IMOS\) - IMOS is a national collaborative" \
                       " research infrastructure," \
                       " supported by the Australian Government"
@@ -1256,14 +1256,18 @@ class IMOS1_4Check(IMOSBaseCheck):
 
         pattern_2016 = (r"Any users( \(including re-?packagers\))? of IMOS data( \(including re-?packagers\))? "
                         r"are required to clearly acknowledge the source of the material( derived from IMOS)? "
-                        r"in (this|the) format: \"Data was sourced from the Integrated Marine Observing System "
+                        r"in (this|the) format: \"Data (?:was|were) sourced from the Integrated Marine Observing System "
                         r"\(IMOS\) - IMOS is( a national collaborative research infrastructure,)? supported by "
                         r"the Australian Government")
+        # Keep legacy datasets valid alongside the short and full statements at
+        # https://imos.org.au/resources/acknowledging-us
         pattern_2020 = (r".*Any users of IMOS data are required to clearly acknowledge the source "
                         r"of the material derived from IMOS in the format: \""
-                        r"Data was sourced from Australia's Integrated Marine Observing System "
-                        r"\(IMOS\) - IMOS is enabled by the National Collaborative Research "
-                        r"Infrastructure Strategy \(NCRIS\)\.\"")
+                        r"Data (?:was|were) sourced from Australia['’]s Integrated Marine Observing System "
+                        r"\(IMOS\) [-–] IMOS[ \u00a0]is enabled by the National Collaborative Research "
+                        r"Infrastructure Strategy \(NCRIS\)\."
+                        r"(?: It is operated by a consortium of institutions as an unincorporated "
+                        r"joint venture, with the University of Tasmania as Lead Agent\.)?\"")
 
         # check if the attribute matches either pattern
         result_2016 = check_attribute('acknowledgement', pattern_2016, dataset)

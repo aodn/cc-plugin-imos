@@ -514,6 +514,13 @@ class TestIMOS1_3(unittest.TestCase):
         self.assertTrue(ret_val[0].value)
         self.assertFalse(ret_val[1].value)
 
+    def test_plural_acknowledgement(self):
+        for dataset in (self.good_dataset, self.load_dataset(self.static_files['ragged_array'])):
+            text = dataset.acknowledgement.replace('Data was', 'Data were')
+            with self.subTest(text=text):
+                results = self.imos.check_acknowledgement(MockVariable(acknowledgement=text))
+                self.assertTrue(results[-1].value)
+
     def test_check_variables_long_name(self):
         ret_val = self.imos.check_variables_long_name(self.good_dataset)
 
@@ -933,6 +940,20 @@ class TestIMOS1_4(TestIMOS1_3):
 
         ret_val = self.imos.check_acknowledgement(self.bad_dataset)
         self.assertFalse(ret_val[0].value)
+
+    def test_current_acknowledgement(self):
+        text = self.acknowledgement_2020.acknowledgement.replace('Data was', 'Data were')
+        short = text.replace("Australia's", "Australia’s").replace(' - IMOS is', ' – IMOS\u00a0is')
+        full = short[:-1] + (' It is operated by a consortium of institutions as an unincorporated '
+                             'joint venture, with the University of Tasmania as Lead Agent."')
+        for value in (text, short, full):
+            with self.subTest(value=value):
+                results = self.imos.check_acknowledgement(MockVariable(acknowledgement=value))
+                self.assertTrue(results[0].value)
+
+        incomplete = text.replace(' (NCRIS)', '')
+        results = self.imos.check_acknowledgement(MockVariable(acknowledgement=incomplete))
+        self.assertFalse(results[0].value)
 
     def test_ragged_array(self):
         ragged_array_dataset = self.load_dataset(self.static_files['ragged_array'])
