@@ -72,7 +72,7 @@ def is_valid_email(email):
     """
 
     emailregex = \
-        "^.+\\@(\\[?)[a-zA-Z0-9\\-\\.]+\\.([a-zA-Z]{2,3}|[0-9]{1,3\})(\\]?)$"
+        r"^.+\@(\[?)[a-zA-Z0-9\-\.]+\.([a-zA-Z]{2,3}|[0-9]{1,3\})(\]?)$"
 
     if re.match(emailregex, email) is not None:
         return True, None

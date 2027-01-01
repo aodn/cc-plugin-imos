@@ -1023,7 +1023,7 @@ class IMOS1_3Check(IMOSBaseCheck):
             'distribution_statement': '.*Data may be re-used, provided that related metadata explaining'
                                       ' the data has been reviewed by the user, and the data is appropriately'
                                       ' acknowledged. Data, products and services from IMOS are provided'
-                                      ' "as is" without any warranty as to fitness for a particular purpose\.'
+                                      r' "as is" without any warranty as to fitness for a particular purpose\.'
         })
         self.optional_global_attributes.update({
             'quality_control_set': [1, 2, 3, 4]
@@ -1039,16 +1039,16 @@ class IMOS1_3Check(IMOSBaseCheck):
                       " acknowledge the source of the material in the format:" \
                       ".*" \
                       "Data was sourced from the Integrated Marine Observing" \
-                      " System \(IMOS\) - IMOS is supported by the Australian" \
+                      r" System \(IMOS\) - IMOS is supported by the Australian" \
                       " Government through the National Collaborative Research" \
-                      " Infrastructure Strategy \(NCRIS\) and the Super" \
-                      " Science Initiative \(SSI\)"
+                      r" Infrastructure Strategy \(NCRIS\) and the Super" \
+                      r" Science Initiative \(SSI\)"
         new_pattern = ".*Any users of IMOS data are required to clearly" \
                       " acknowledge the source of the material derived from" \
                       " IMOS in the format:" \
                       ".*" \
                       "Data was sourced from the Integrated Marine Observing" \
-                      " System \(IMOS\) - IMOS is a national collaborative" \
+                      r" System \(IMOS\) - IMOS is a national collaborative" \
                       " research infrastructure," \
                       " supported by the Australian Government"
 
@@ -1114,9 +1114,9 @@ class IMOS1_4Check(IMOSBaseCheck):
             'data_centre': ['Australian Ocean Data Network (AODN)'],
             'data_centre_email': ['info@aodn.org.au'],
             'disclaimer': '.*Data, products and services from IMOS are provided "as is" without any warranty as to '
-                          'fitness for a particular purpose\.',
+                          r'fitness for a particular purpose\.',
             'license': ['http://creativecommons.org/licenses/by/4.0/'],
-            'standard_name_vocabulary': '.*CF.*(S|s)tandard (N|n)ame (T|t)able.*\d+',
+            'standard_name_vocabulary': r'.*CF.*(S|s)tandard (N|n)ame (T|t)able.*\d+',
         })
 
         self.time_units = '.*UTC'
